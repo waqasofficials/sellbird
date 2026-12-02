@@ -47,6 +47,8 @@ logging.basicConfig(
         logging.StreamHandler(sys.stdout),
     ],
 )
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("httpcore").setLevel(logging.WARNING)
 log = logging.getLogger("alpmate.pipeline")
 
 SKIP_SUBSTRINGS = (
@@ -298,7 +300,7 @@ async def enrich_unprocessed_schools(deadline: float, batch_label: str, max_scho
                 prospect=p_obj,
                 allow_risky=True,
                 kind="sequence",
-                postal_address=cfg.compliance.postal_address,
+                postal_address="",  # Sender appends compliance footer at send time
             )
             if not gate.ok:
                 log.warning("  GATE REJECTED %s: %s", best_email, gate.reasons)
